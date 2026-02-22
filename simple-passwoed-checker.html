@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Password Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{
+      font-family: Arial;
+      background:#0b1020;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .box{
+      background:#111a33;
+      padding:30px;
+      border-radius:15px;
+      width:320px;
+      text-align:center;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:none;
+      margin-top:15px;
+    }
+
+    .result{
+      margin-top:15px;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Password Strength</h2>
+
+  <input type="password" id="password" placeholder="Enter password">
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+document.getElementById("password").addEventListener("input", function(){
+  let password = this.value;
+  let result = document.getElementById("result");
+
+  if(password.length === 0){
+    result.textContent = "";
+  }
+  else if(password.length < 6){
+    result.textContent = "Weak Password";
+    result.style.color = "red";
+  }
+  else if(password.length < 10){
+    result.textContent = "Medium Password";
+    result.style.color = "orange";
+  }
+  else{
+    result.textContent = "Strong Password";
+    result.style.color = "green";
+  }
+});
+</script>
+
+</body>
+</html>
